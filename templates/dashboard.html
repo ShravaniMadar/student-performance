@@ -1,0 +1,25 @@
+{% extends "index.html" %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="row g-3 mb-4">
+ {% for label, n, color in [('Total students',total,'primary'),('Pass',counts['Pass'],'success'),('Fail',counts['Fail'],'danger'),('Needs Improvement',counts['Needs Improvement'],'warning')] %}
+ <div class="col-6 col-xl-3"><div class="card text-bg-{{ color }}"><div class="card-body">
+  <div>{{ label }}</div><div class="display-6">{{ n }}</div>
+ </div></div></div>
+ {% endfor %}
+</div>
+<div class="row g-3">
+ <div class="col-md-7"><div class="card p-3"><canvas id="bar"></canvas></div></div>
+ <div class="col-md-5"><div class="card p-3"><canvas id="pie"></canvas></div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+const data = {labels: ['Pass','Fail','Needs Improvement'], datasets: [{label: 'Students',
+  data: [{{ counts['Pass'] }}, {{ counts['Fail'] }}, {{ counts['Needs Improvement'] }}],
+  backgroundColor: ['#198754','#dc3545','#ffc107']}]};
+new Chart(document.getElementById('bar'), {type: 'bar', data, options: {scales: {y: {beginAtZero: true, ticks: {precision: 0}}}}});
+new Chart(document.getElementById('pie'), {type: 'doughnut', data});
+</script>
+{% endblock %}

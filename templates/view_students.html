@@ -1,0 +1,37 @@
+{% extends "index.html" %}
+{% block content %}
+<h2>Students</h2>
+<form class="row g-2 mb-3">
+ <div class="col-md-6"><input class="form-control" name="q" value="{{ q }}" placeholder="Search name or roll number"></div>
+ <div class="col-md-4"><select class="form-select" name="result">
+  <option value="">All results</option>
+  {% for r in colors %}<option {{ 'selected' if r == result }}>{{ r }}</option>{% endfor %}
+ </select></div>
+ <div class="col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+</form>
+<div class="table-responsive card">
+<table class="table table-hover align-middle mb-0">
+ <tr><th>Roll</th><th>Name</th><th>Attendance</th><th>Internal</th><th>Assignment</th><th>Hours</th><th>Previous</th><th>Result</th><th>Actions</th></tr>
+ {% for s in rows %}
+ <tr>
+  <td>{{ s.roll }}</td><td>{{ s.name }}</td><td>{{ s.attendance }}%</td><td>{{ s.internal }}</td><td>{{ s.assignment }}</td><td>{{ s.hours }}</td><td>{{ s.previous }}</td>
+  <td><span class="badge text-bg-{{ colors[s.result] }}">{{ s.result }}</span></td>
+  <td class="text-nowrap">
+   <a class="btn btn-sm btn-info" href="{{ url_for('prediction', sid=s.id) }}" title="View"><i class="bi bi-eye"></i></a>
+   <a class="btn btn-sm btn-secondary" href="{{ url_for('edit_student', sid=s.id) }}" title="Edit"><i class="bi bi-pencil"></i></a>
+   <form class="d-inline" method="post" action="{{ url_for('delete_student', sid=s.id) }}" onsubmit="return confirm('Delete this student?')">
+    <button class="btn btn-sm btn-danger" title="Delete"><i class="bi bi-trash"></i></button>
+   </form>
+  </td>
+ </tr>
+ {% else %}
+ <tr><td colspan="9" class="text-center">No students found. Add one or change the search.</td></tr>
+ {% endfor %}
+</table>
+</div>
+<ul class="pagination flex-wrap mt-3">
+ {% for p in range(1, pages + 1) %}
+ <li class="page-item {{ 'active' if p == page }}"><a class="page-link" href="{{ url_for('view_students', page=p, q=q, result=result) }}">{{ p }}</a></li>
+ {% endfor %}
+</ul>
+{% endblock %}

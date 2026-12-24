@@ -1,0 +1,12 @@
+{% extends "index.html" %}
+{% block content %}
+<div class="alert alert-{{ colors[s.result] }}">
+ <h2>{{ s.result }}</h2>{{ s.name }} ({{ s.roll }})
+</div>
+<div class="card p-4">
+ <p>Attendance {{ s.attendance }}%, internal {{ s.internal }}, previous {{ s.previous }}%, {{ s.hours }} study hours, assignments: {{ s.assignment }}</p>
+ <h5>Suggestions</h5>
+ <ul>{% for t in tips %}<li>{{ t }}</li>{% endfor %}</ul>
+ <a class="btn btn-primary" href="{{ url_for('view_students') }}">View all students</a>
+</div>
+{% endblock %}

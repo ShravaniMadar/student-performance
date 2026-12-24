@@ -1,0 +1,32 @@
+{% extends "index.html" %}
+{% block content %}
+<h2>Study assistant</h2>
+<div class="card p-3">
+ <div id="log" class="mb-3 overflow-auto" style="height:320px"></div>
+ <form id="chat" class="input-group">
+  <input id="msg" class="form-control" placeholder="How can I improve my attendance?" required>
+  <button class="btn btn-primary">Send</button>
+ </form>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const log = document.getElementById('log'), msg = document.getElementById('msg');
+function add(text, cls) {
+  const d = document.createElement('div');
+  d.className = 'alert py-2 alert-' + cls;
+  d.textContent = text;
+  log.append(d);
+  log.scrollTop = log.scrollHeight;
+}
+document.getElementById('chat').onsubmit = async e => {
+  e.preventDefault();
+  const message = msg.value;
+  add(message, 'primary'); msg.value = '';
+  try {
+    const r = await fetch('/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({message})});
+    add((await r.json()).reply, 'secondary');
+  } catch { add('Could not reach the server. Try again.', 'danger'); }
+};
+</script>
+{% endblock %}

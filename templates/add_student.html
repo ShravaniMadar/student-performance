@@ -1,0 +1,23 @@
+{% extends "index.html" %}
+{% block content %}
+<h2>{% block heading %}Add student{% endblock %}</h2>
+<form method="post" class="card p-4">
+ <div class="row g-3">
+  {% for key, label, top in [('name','Student name',none),('roll','Roll number',none),('attendance','Attendance %',100),('internal','Internal marks (out of 100)',100),('hours','Study hours per day',24),('previous','Previous semester marks %',100)] %}
+  <div class="col-md-6">
+   <label class="form-label" for="{{ key }}">{{ label }}</label>
+   <input class="form-control" id="{{ key }}" name="{{ key }}" value="{{ s.get(key,'') }}" required
+    {% if top %}type="number" min="0" max="{{ top }}" step="any"{% else %}maxlength="{{ 60 if key == 'name' else 20 }}"{% endif %}>
+  </div>
+  {% endfor %}
+  <div class="col-md-6">
+   <label class="form-label" for="assignment">Assignments completed?</label>
+   <select class="form-select" id="assignment" name="assignment" required>
+    <option value="">Choose</option>
+    {% for o in ['Yes','No'] %}<option {{ 'selected' if s.get('assignment') == o }}>{{ o }}</option>{% endfor %}
+   </select>
+  </div>
+ </div>
+ <button class="btn btn-primary mt-4">Save and predict</button>
+</form>
+{% endblock %}
